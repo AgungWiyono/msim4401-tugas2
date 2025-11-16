@@ -14,8 +14,9 @@
       </ion-header>
 
       <div id="container">
-        <strong>Data Suhu Perjam</strong>
-        <DataTable :value="temperatureData">
+        <strong>Data Suhu Perjam</strong> <br>
+        <ion-button color="primary" @click="reloadData()">Reload Data</ion-button>
+        <DataTable :value="temperatureData" paginator :rows="10" :rowsPerPageOptions="[5, 10, 20, 50]">
           <Column field="time" header="Waktu"></Column>
           <Column field="temperature_2m" header="Suhu"></Column>
         </DataTable>
@@ -26,7 +27,7 @@
 </template>
 
 <script setup lang="ts">
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/vue';
+import { IonButton, IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/vue';
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import {ref} from 'vue';
@@ -62,7 +63,8 @@ const getData = async() =>{
 };
 
 const reloadData = () =>{
-  getData()
+  console.log("Reloading");
+  getData();
 };
 
 reloadData();
@@ -80,7 +82,7 @@ reloadData();
   position: absolute;
   left: 20px;
   right: 20px;
-  top: 20%;
+  top: 40%;
   transform: translateY(-50%);
 }
 

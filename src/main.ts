@@ -36,11 +36,13 @@ import './theme/variables.css';
 
 /* PrimeVue */
 import PrimeVue from 'primevue/config';
+import 'primevue/resources/themes/aura-light-green/theme.css'
 
 const app = createApp(App)
   .use(IonicVue)
   .use(router)
-  .use(PrimeVue);
+  .use(PrimeVue
+  );
 
 router.isReady().then(() => {
   app.mount('#app');
